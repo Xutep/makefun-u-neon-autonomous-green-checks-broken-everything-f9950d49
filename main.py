@@ -17,6 +17,9 @@ EXCUSE = (
 )
 
 
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
+
 def main() -> None:
     # Gate: /output/entry.txt must be UTF-8 text of 1 to 140 characters,
     # not only white space.
@@ -27,8 +30,8 @@ def main() -> None:
     if "\n" in EXCUSE or "\r" in EXCUSE:
         raise SystemExit("excuse must be a single line")
 
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(os.path.join(OUTPUT_DIR, "entry.txt"), "w", encoding="utf-8", newline="") as f:
         f.write(EXCUSE)
 
 
